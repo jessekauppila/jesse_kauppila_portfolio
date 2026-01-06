@@ -132,7 +132,7 @@ export default async function HomePage() {
                     href="#software"
                     className="nav_link on-accent-primary w-inline-block"
                   >
-                    <div>Software Development</div>
+                    <div>Software</div>
                   </a>
                 </li>
 
