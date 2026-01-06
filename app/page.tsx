@@ -117,20 +117,22 @@ export default async function HomePage() {
               >
                 <li className="nav_menu-list-item">
                   <a
-                    href="#software"
-                    className="nav_link on-accent-primary w-inline-block"
-                  >
-                    <div>Software Development</div>
-                  </a>
-                </li>
-                <li className="nav_menu-list-item">
-                  <a
                     href="#fabrication"
                     className="nav_link on-accent-primary w-inline-block"
                   >
                     <div>
-                      Manufacturing/Fabrication/Design/Robotics
+                      Design/Fabrication
+                      {/* Manufacturing/Fabrication/Design/Robotics */}
                     </div>
+                  </a>
+                </li>
+
+                <li className="nav_menu-list-item">
+                  <a
+                    href="#software"
+                    className="nav_link on-accent-primary w-inline-block"
+                  >
+                    <div>Software Development</div>
                   </a>
                 </li>
 
@@ -219,17 +221,19 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-      <ProjectSection
-        id="software"
-        title="Software Projects"
-        projects={software}
-      />
+
       <ProjectSection
         id="fabrication"
         title="Fabrication Projects"
         projects={fab}
       />
       {/* <ProjectSection title="Art Projects" projects={art} /> */}
+
+      <ProjectSection
+        id="software"
+        title="Software Projects"
+        projects={software}
+      />
 
       <section id="about">
         <div className="container">
