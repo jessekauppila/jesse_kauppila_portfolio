@@ -3,15 +3,20 @@ import type { RichTextContent } from '@graphcms/rich-text-types';
 /**
  * Project categories
  */
-export type Category = 'software' | 'fabrication' | 'art';
+export type Category = 'software' | 'fabrication' | 'art' | 'ai';
 
 /**
  * Image item displayed in project galleries
  */
 export type ImageItem = {
   src: string;
+  srcSet?: string;
+  thumb?: string; // Small rendition for the home page image strip
+  width?: number; // Original pixel size, used to reserve layout space
+  height?: number; // Resized renditions, e.g. "…800 800w, …1600 1600w"
   alt?: string;
   caption?: string;
+  credit?: { text: string; href: string }; // Attribution for a licensed photo
 };
 
 /**
@@ -39,6 +44,11 @@ export type Project = {
 export type GraphQLImage = {
   url: string;
   fileName: string;
+  width?: number | null;
+  height?: number | null;
+  thumb?: string | null; // 320px-wide WebP
+  small?: string | null; // 800px-wide WebP
+  large?: string | null; // 1600px-wide WebP
 };
 
 /**

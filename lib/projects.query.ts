@@ -19,14 +19,35 @@ export const PROJECTS_QUERY = /* GraphQL */ `
       client
       scope
       year
-      category # Enum: software | fabrication | art
+      category # Enum: software | fabrication | art | ai
       description {
         raw # JSON structure for rich text rendering (links, PDFs, formatting)
         text # Plain text fallback
       }
       images {
-        url
+        url # Original upload, kept as the fallback
         fileName
+        width
+        height
+        # Resized WebP renditions; originals are multi-megabyte PNGs
+        thumb: url(
+          transformation: {
+            image: { resize: { width: 320, fit: max } }
+            document: { output: { format: webp } }
+          }
+        )
+        small: url(
+          transformation: {
+            image: { resize: { width: 800, fit: max } }
+            document: { output: { format: webp } }
+          }
+        )
+        large: url(
+          transformation: {
+            image: { resize: { width: 1600, fit: max } }
+            document: { output: { format: webp } }
+          }
+        )
       }
     }
   }

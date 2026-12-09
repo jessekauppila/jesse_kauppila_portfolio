@@ -1,123 +1,142 @@
-/**
- * Project Detail Page
- *
- * Displays a full project page with:
- * - Project title
- * - Metadata (Client, Tools, Year) with improved styling
- * - Rich text description (with links, PDFs, formatting)
- * - Project images in a grid layout
- */
-
-import { fetchProjects, GraphQLFetchError } from '@/lib/fetchProjects';
-import Image from 'next/image';
+import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { fetchProjects } from '@/lib/fetchProjects';
+import { FULL_WIDTH_SIZES, orderProjects } from '@/lib/site';
+import SiteHeader from '@/components/SiteHeader';
+import SiteFooter from '@/components/SiteFooter';
+import ProjectFacts from '@/components/ProjectFacts';
 import RichTextRenderer from '@/components/RichText';
+import { FIGURES } from '@/components/figures';
+import Credit from '@/components/Credit';
 
 // Revalidate this page every 60 seconds
 export const revalidate = 60;
 
-export default async function ProjectPage({
-  params,
-}: {
-  params: { slug: string };
-}) {
-  // Fetch all projects and find the one matching the slug
-  let projects;
-  try {
-    projects = await fetchProjects();
-  } catch (error) {
-    console.error('[ProjectPage] Failed to fetch projects:', error);
-    // Return error UI
-    return (
-      <div className="min-h-screen flex items-center justify-center p-8">
-        <div className="max-w-md text-center">
-          <h1 className="text-2xl font-semibold mb-4">Unable to load project</h1>
-          <p className="text-gray-600 mb-4">
-            {error instanceof GraphQLFetchError
-              ? error.message
-              : 'An error occurred while fetching the project. Please try again later.'}
-          </p>
-          {process.env.NODE_ENV === 'development' && error instanceof Error && (
-            <pre className="text-xs text-left bg-gray-100 p-4 rounded mt-4 overflow-auto">
-              {error.stack}
-            </pre>
-          )}
-        </div>
-      </div>
-    );
-  }
+type Props = { params: Promise<{ slug: string }> };
 
-  const project = projects.find((p) => p.slug === params.slug);
+async function load(slug: string) {
+  const projects = orderProjects(await fetchProjects());
+  const index = projects.findIndex((p) => p.slug === slug);
+  return { projects, index };
+}
 
-  // If project not found, show 404
-  if (!project) return notFound();
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const { projects, index } = await load(slug);
+  return index < 0 ? {} : { title: projects[index].title };
+}
+
+function BackArrow() {
+  return (
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" className="crumb_arrow">
+      <path d="M9.5 3.5 5 8l4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export default async function ProjectPage({ params }: Props) {
+  const { slug } = await params;
+  const { projects, index } = await load(slug);
+  if (index < 0) notFound();
+
+  const project = projects[index];
+  const previous = projects[index - 1];
+  const next = projects[index + 1];
+  const Figure = FIGURES[project.slug];
 
   return (
-    <article className="prose max-w-none">
-      <header className="mb-6 not-prose">
-        {/* Project title */}
-        <h1 className="text-2xl font-medium">{project.title}</h1>
-
-        {/* Project metadata - Client, Tools, Year with improved styling */}
-        <div className="flex flex-wrap gap-4 text-sm text-gray-600 mt-2">
-          {project.client && (
-            <span>
-              <span className="font-semibold">Client:</span>{' '}
-              {project.client}
-            </span>
-          )}
-          {project.scope && (
-            <span>
-              <span className="font-semibold">Tools:</span>{' '}
-              {project.scope}
-            </span>
-          )}
-          {project.year && (
-            <span>
-              <span className="font-semibold">Year:</span>{' '}
-              {project.year}
-            </span>
+    <>
+      <SiteHeader />
+      <nav className="crumb" aria-label="Project">
+        <div className="crumb_inner wrap">
+          <Link href={`/#${project.slug}`} className="crumb_back">
+            <BackArrow />
+            All work
+          </Link>
+          <span className="crumb_title" aria-hidden="true">
+            {project.title}
+          </span>
+          {next && (
+            <Link href={`/project/${next.slug}`} className="crumb_next">
+              Next<span className="crumb_next-title">: {next.title}</span>
+            </Link>
           )}
         </div>
+      </nav>
+      <main id="main">
+        <article className="project wrap">
+          <header className="project_head">
+            <h1 className="project_title">{project.title}</h1>
+            <ProjectFacts project={project} />
+          </header>
 
-        {/* Project description - supports rich text (links, PDFs, formatting) */}
-        {project.description && (
-          <div className="mt-4 max-w-prose">
-            <RichTextRenderer content={project.description} />
-          </div>
-        )}
-        {/* Fallback to plain text if rich text isn't available */}
-        {!project.description && project.descriptionText && (
-          <p
-            className="mt-4 max-w-prose"
-            style={{ whiteSpace: 'pre-line' }}
-          >
-            {project.descriptionText}
-          </p>
-        )}
-      </header>
-
-      {/* Project images grid */}
-      <div className="grid gap-6 md:grid-cols-2">
-        {project.images.map((img, i) => (
-          <figure key={img.src + i} className="not-prose">
-            <div className="relative w-full aspect-[4/3] border border-black rounded-2xl overflow-hidden">
-              <Image
-                src={img.src}
-                alt={img.alt || ''}
-                fill
-                className="object-cover"
-              />
-            </div>
-            {/* Image caption if available */}
-            {img.caption && (
-              <figcaption className="text-xs text-ink/60 mt-2">
-                {img.caption}
-              </figcaption>
+          <div className="project_text rich">
+            {project.description ? (
+              <RichTextRenderer content={project.description} />
+            ) : (
+              <p>{project.descriptionText}</p>
             )}
-          </figure>
-        ))}
-      </div>
-    </article>
+          </div>
+
+          {project.images.length > 0 && (
+            <div className="project_images">
+              {project.images.map((img, i) => (
+                <figure key={img.src}>
+                  <img
+                    src={img.src}
+                    srcSet={img.srcSet}
+                    sizes={FULL_WIDTH_SIZES}
+                    width={img.width}
+                    height={img.height}
+                    alt={`${project.title}, image ${i + 1} of ${project.images.length}`}
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    fetchPriority={i === 0 ? 'high' : 'auto'}
+                  />
+                  {(img.caption || img.credit) && (
+                    <figcaption>
+                      <Credit image={img} />
+                    </figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
+          )}
+
+          {Figure && (
+            <div className="project_images">
+              <Figure />
+            </div>
+          )}
+        </article>
+
+        <nav className="pager wrap" aria-label="More projects">
+          {previous ? (
+            <Link href={`/project/${previous.slug}`} className="pager_link">
+              <span className="pager_label">Previous</span>
+              {previous.title}
+            </Link>
+          ) : (
+            <span />
+          )}
+          <Link href={`/#${project.slug}`} className="pager_link pager_link--all">
+            <span className="pager_label">Back to</span>
+            All work
+          </Link>
+          {next ? (
+            <Link
+              href={`/project/${next.slug}`}
+              className="pager_link pager_link--next"
+            >
+              <span className="pager_label">Next</span>
+              {next.title}
+            </Link>
+          ) : (
+            <span />
+          )}
+        </nav>
+      </main>
+      <SiteFooter />
+    </>
   );
 }
