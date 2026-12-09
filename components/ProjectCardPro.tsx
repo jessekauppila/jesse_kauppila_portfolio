@@ -1,11 +1,10 @@
 /**
- * Project Card Component
+ * Project card
  *
- * Displays a project card with:
- * - Image slider (if images exist)
- * - Project title (link to project detail page)
- * - Tools/Scope and Client information
- * - Rich text description (with links, PDFs, formatting support)
+ * - Media: nothing (no images), a single image, or the Webflow slider
+ * - Title, tools and client
+ * - Rich text description; on phones it shows a three-line preview with a
+ *   "Read more" button, on wider screens it is always fully visible
  */
 
 'use client';
@@ -25,245 +24,205 @@ declare global {
   }
 }
 
+const IMAGE_SIZES = '(max-width: 765px) 100vw, min(66vw, 860px)';
+
 export default function ProjectCardPro({
   project,
 }: {
   project: Project;
 }) {
-  // Filter out any invalid images (without src)
-  const validImages = (project.images || []).filter(
-    (img) => img && img.src
-  );
+  const images = (project.images || []).filter((img) => img && img.src);
+  const isSlider = images.length > 1;
 
-  // Ref to the slider element for Webflow reinitialization
   const sliderRef = useRef<HTMLDivElement>(null);
+  const descRef = useRef<HTMLDivElement>(null);
 
-  // State for description expand/collapse
-  // Default to expanded above 765px, collapsed below 765px
-  // Start with false to avoid hydration mismatch, then update after mount
+  const [slideIndex, setSlideIndex] = useState(0);
   const [isExpanded, setIsExpanded] = useState(false);
+  // True when the collapsed preview is hiding text (phones only)
+  const [isClipped, setIsClipped] = useState(false);
 
-  // Update expanded state based on window size after mount
+  const altFor = (index: number) =>
+    images.length > 1
+      ? `${project.title}, image ${index + 1} of ${images.length}`
+      : project.title;
+
+  // Ask Webflow to (re)initialise the slider once it is in the DOM
   useEffect(() => {
-    const handleResize = () => {
-      setIsExpanded(window.innerWidth > 765); // Expand above 765px, collapse below
-    };
+    if (!isSlider || !sliderRef.current) return;
 
-    // Set initial state on mount (after hydration)
-    handleResize();
+    const init = () =>
+      setTimeout(() => {
+        window.Webflow?.redraw?.up?.();
+        window.dispatchEvent(new Event('resize'));
+      }, 100);
 
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  // Reinitialize Webflow slider after component mounts
-  useEffect(() => {
-    if (!sliderRef.current || validImages.length === 0) return;
-
-    // Function to initialize Webflow slider
-    const initSlider = () => {
-      // Check if Webflow is available
-      if (typeof window !== 'undefined' && window.Webflow) {
-        const Webflow = window.Webflow;
-
-        // Trigger Webflow to reinitialize by calling redraw
-        // This is the recommended way to reinitialize Webflow components
-        if (Webflow.redraw && Webflow.redraw.up) {
-          Webflow.redraw.up();
-        }
-
-        // Also trigger a resize event which causes Webflow to recalculate slider dimensions
-        // This is what happens when you resize the window and it fixes the issue
-        if (typeof window.dispatchEvent === 'function') {
-          window.dispatchEvent(new Event('resize'));
-        }
-      }
-    };
-
-    // Wait for both DOM and Webflow to be ready
-    const initialize = () => {
-      // Use a small delay to ensure the slider DOM is fully rendered
-      setTimeout(initSlider, 100);
-    };
-
-    // If Webflow is already loaded, initialize immediately
-    if (typeof window !== 'undefined' && window.Webflow) {
-      initialize();
-    } else {
-      // Wait for Webflow to load
-      const checkWebflow = setInterval(() => {
-        if (typeof window !== 'undefined' && window.Webflow) {
-          clearInterval(checkWebflow);
-          initialize();
-        }
-      }, 50);
-
-      // Cleanup interval after 5 seconds
-      setTimeout(() => clearInterval(checkWebflow), 5000);
-
-      return () => clearInterval(checkWebflow);
+    if (window.Webflow) {
+      init();
+      return;
     }
-  }, [validImages.length]); // Re-run if images change
+    const poll = setInterval(() => {
+      if (window.Webflow) {
+        clearInterval(poll);
+        init();
+      }
+    }, 50);
+    const giveUp = setTimeout(() => clearInterval(poll), 5000);
+    return () => {
+      clearInterval(poll);
+      clearTimeout(giveUp);
+    };
+  }, [isSlider]);
+
+  // Webflow marks the current dot with .w-active; mirror it as "3 / 8"
+  useEffect(() => {
+    const nav = sliderRef.current?.querySelector('.w-slider-nav');
+    if (!isSlider || !nav) return;
+
+    const sync = () => {
+      const active = Array.from(nav.children).findIndex((dot) =>
+        dot.classList.contains('w-active')
+      );
+      if (active >= 0) setSlideIndex(active);
+    };
+    const observer = new MutationObserver(sync);
+    observer.observe(nav, {
+      attributes: true,
+      attributeFilter: ['class'],
+      childList: true,
+      subtree: true,
+    });
+    sync();
+    return () => observer.disconnect();
+  }, [isSlider]);
+
+  // Only offer "Read more" when the preview is actually cutting text off
+  useEffect(() => {
+    const el = descRef.current;
+    if (!el) return;
+    const measure = () => {
+      if (isExpanded) return;
+      setIsClipped(el.scrollHeight > el.clientHeight + 2);
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    measure();
+    return () => observer.disconnect();
+  }, [isExpanded]);
+
+  const hasDescription = Boolean(
+    project.description || project.descriptionText
+  );
+  const descId = `desc-${project.slug}`;
 
   return (
-    <div className="card card_body padding-bottom_none on-secondary">
-      <div className="flex_vertical gap-small height_100percent">
-        <div className="w-layout-grid grid">
-          {/* Image slider - shows project images */}
-          {validImages.length > 0 ? (
+    <article
+      className={
+        images.length === 0
+          ? 'project-card project-card--text-only'
+          : 'project-card'
+      }
+    >
+      {images.length === 1 && (
+        <div className="project-media">
+          <img
+            src={images[0].src}
+            srcSet={images[0].srcSet}
+            sizes={IMAGE_SIZES}
+            alt={altFor(0)}
+            className="slider-image"
+          />
+        </div>
+      )}
+
+      {isSlider && (
+        <div
+          ref={sliderRef}
+          className="project-media slider-2 w-slider"
+          data-delay="4000"
+          data-animation="slide"
+          data-autoplay="false"
+          data-easing="ease"
+          data-hide-arrows="false"
+          data-disable-swipe="false"
+          data-autoplay-limit="0"
+          data-nav-spacing="3"
+          data-duration="500"
+          data-infinite="true"
+        >
+          <div className="w-slider-mask">
+            {images.map((img, index) => (
+              <div key={img.src + index} className="w-slide">
+                <img
+                  src={img.src}
+                  srcSet={img.srcSet}
+                  sizes={IMAGE_SIZES}
+                  alt={altFor(index)}
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  className="slider-image"
+                />
+              </div>
+            ))}
+          </div>
+          <div className="w-slider-arrow-left">
+            <div className="w-icon-slider-left"></div>
+          </div>
+          <div className="w-slider-arrow-right">
+            <div className="w-icon-slider-right"></div>
+          </div>
+          <div className="w-slider-nav w-round"></div>
+          <div className="slide-counter" aria-hidden="true">
+            {slideIndex + 1} / {images.length}
+          </div>
+        </div>
+      )}
+
+      <div className="project-body">
+        <div className="project-meta">
+          <h3 className="project-title">{project.title}</h3>
+          {project.scope && (
+            <p className="project-fact">
+              <strong>Tools:</strong> {project.scope}
+            </p>
+          )}
+          {project.client && (
+            <p className="project-fact">
+              <strong>Client:</strong> {project.client}
+            </p>
+          )}
+        </div>
+
+        {hasDescription && (
+          <div className="project-desc">
             <div
-              ref={sliderRef}
-              data-delay="4000"
-              data-animation="slide"
-              className="slider-2 w-slider"
-              data-autoplay="false"
-              data-easing="ease"
-              data-hide-arrows="false"
-              data-disable-swipe="false"
-              data-autoplay-limit="0"
-              data-nav-spacing="3"
-              data-duration="500"
-              data-infinite="true"
+              id={descId}
+              ref={descRef}
+              className="project-desc_text"
+              data-expanded={isExpanded}
+              data-clipped={isClipped}
             >
-              <div className="w-slider-mask">
-                {validImages.map((img, index) => (
-                  <div
-                    key={img.src + index}
-                    className={
-                      index === 0 ? 'slide w-slide' : 'w-slide'
-                    }
-                  >
-                    <img
-                      src={img.src}
-                      srcSet={img.srcSet}
-                      sizes="(max-width: 765px) 100vw, min(75vw, 900px)"
-                      alt={img.alt || ''}
-                      loading={index === 0 ? 'eager' : 'lazy'}
-                      className="slider-image"
-                    />
-                  </div>
-                ))}
-              </div>
-              <div className="w-slider-arrow-left">
-                <div className="w-icon-slider-left"></div>
-              </div>
-              <div className="w-slider-arrow-right">
-                <div className="w-icon-slider-right"></div>
-              </div>
-              <div className="w-slider-nav w-round w-num"></div>
-            </div>
-          ) : null}
-
-          {/* Project metadata and description */}
-          <section className="section-3">
-            <div className="w-layout-grid grid-2">
-              {/* Left column: Title and metadata */}
-              <section>
-                <h1 className="heading_h1 heading_h2">
-                  {project.title}
-                </h1>
-                {/* Tools/Scope - with improved styling */}
-                {project.scope && (
-                  <p className="subheading">
-                    <strong>Tools:</strong> {project.scope}
-                  </p>
-                )}
-                {/* Client - with improved styling */}
-                {project.client && (
-                  <p className="subheading">
-                    <strong>Client:</strong> {project.client}
-                  </p>
-                )}
-              </section>
-
-              {/* Right column: Description with expandable dropdown */}
-              {project.description || project.descriptionText ? (
-                <div className="paragraph">
-                  <div
-                    style={{
-                      display: 'grid',
-                      gridTemplateRows: isExpanded ? '1fr' : '0fr',
-                      transition: 'grid-template-rows 0.3s ease-out',
-                      overflow: 'hidden',
-                    }}
-                    className="description-content"
-                  >
-                    <div style={{ minHeight: 0 }}>
-                      {project.description ? (
-                        // Use RichText component if rich text is available
-                        // This supports links, PDFs, formatting, etc.
-                        <RichTextRenderer
-                          content={project.description}
-                        />
-                      ) : (
-                        // Fallback to plain text if rich text isn't available
-                        <p style={{ whiteSpace: 'pre-line' }}>
-                          {project.descriptionText}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                  <button
-                    onClick={() => setIsExpanded(!isExpanded)}
-                    className="description-toggle"
-                    aria-expanded={isExpanded}
-                    aria-label={
-                      isExpanded
-                        ? 'Collapse description'
-                        : 'Expand description'
-                    }
-                    style={{
-                      background: 'none',
-                      border: 'none',
-                      padding: 0,
-                      margin: '0 auto 0.5rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      cursor: 'pointer',
-                      color: 'inherit',
-                      opacity: 0.4,
-                      transition:
-                        'opacity 0.2s ease, transform 0.2s ease',
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.opacity = '0.7';
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.opacity = '0.4';
-                    }}
-                  >
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      style={{
-                        transform: isExpanded
-                          ? 'rotate(180deg)'
-                          : 'rotate(0deg)',
-                        transition: 'transform 0.3s ease',
-                      }}
-                    >
-                      <path
-                        d="M4 6L8 10L12 6"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </button>
-                </div>
+              {project.description ? (
+                <RichTextRenderer content={project.description} />
               ) : (
-                // Empty paragraph if no description
-                <p className="paragraph"></p>
+                <p style={{ whiteSpace: 'pre-line' }}>
+                  {project.descriptionText}
+                </p>
               )}
             </div>
-          </section>
-        </div>
+            {(isClipped || isExpanded) && (
+              <button
+                type="button"
+                className="project-desc_toggle"
+                aria-expanded={isExpanded}
+                aria-controls={descId}
+                onClick={() => setIsExpanded(!isExpanded)}
+              >
+                {isExpanded ? 'Show less' : 'Read more'}
+              </button>
+            )}
+          </div>
+        )}
       </div>
-    </div>
+    </article>
   );
 }
