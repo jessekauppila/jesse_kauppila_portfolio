@@ -1,9 +1,7 @@
 //this is the main page
 
-import {
-  fetchProjects,
-  GraphQLFetchError,
-} from '@/lib/fetchProjects';
+import { GraphQLFetchError } from '@/lib/fetchProjects';
+import { getAllProjects } from '@/lib/localProjects';
 import ProjectSection from '@/components/ProjectSection';
 import ContactDropdown from '@/components/ContactDropdown';
 import Image from 'next/image';
@@ -14,7 +12,7 @@ export const revalidate = 60;
 export default async function HomePage() {
   let projects;
   try {
-    projects = await fetchProjects();
+    projects = await getAllProjects();
   } catch (error) {
     console.error('[HomePage] Failed to fetch projects:', error);
     // Return error UI
@@ -40,6 +38,7 @@ export default async function HomePage() {
     );
   }
 
+  const ai = projects.filter((p) => p.category === 'ai');
   const software = projects.filter((p) => p.category === 'software');
   const fab = projects.filter((p) => p.category === 'fabrication');
   const art = projects.filter((p) => p.category === 'art');
@@ -115,6 +114,15 @@ export default async function HomePage() {
                 role="list"
                 className="nav_menu-list w-list-unstyled"
               >
+                <li className="nav_menu-list-item">
+                  <a
+                    href="#ai"
+                    className="nav_link on-accent-primary w-inline-block"
+                  >
+                    <div>AI/Automation</div>
+                  </a>
+                </li>
+
                 <li className="nav_menu-list-item">
                   <a
                     href="#fabrication"
@@ -208,7 +216,8 @@ export default async function HomePage() {
                 <p className="paragraph">
                   I have extensive experience at the cross section of
                   design engineering, custom complex robotic
-                  fabrication/manufacturing, and software development.
+                  fabrication/manufacturing, industrial controls, and
+                  software development.
                   These are some of the projects I&apos;ve been
                   involved in.
                   <br />
@@ -221,6 +230,12 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      <ProjectSection
+        id="ai"
+        title="AI and Automation Projects"
+        projects={ai}
+      />
 
       <ProjectSection
         id="fabrication"
@@ -255,11 +270,15 @@ export default async function HomePage() {
                       vision, and design optimizations. At Joby I
                       began working in software development full time.
                       There I developed a manufacturing data analytics
-                      and visualization platform. Most recently
-                      I&apos;ve been working on a weather app for the
-                      Northwest Avalanche Center. I continue to work
-                      on a variety of personal software, fabrication,
-                      and art projects.
+                      and visualization platform. I then built a
+                      weather app for the Northwest Avalanche Center.
+                      Since 2026 I&apos;ve been a controls engineer at
+                      Thermo Systems, building SCADA systems for data
+                      centers and automating their commissioning with
+                      AI agents. I continue to work on a variety of
+                      personal software, fabrication, and art
+                      projects, many of them about machines that
+                      sense, score, and learn.
                     </p>
                   </section>
                 </div>
@@ -272,7 +291,7 @@ export default async function HomePage() {
         <div className="container">
           <div className="footer_bottom">
             <div className="text-color_secondary">
-              © 2025 Jesse Kauppila. All rights reserved.
+              © {new Date().getFullYear()} Jesse Kauppila. All rights reserved.
             </div>
             <div className="text-color_secondary"></div>
           </div>

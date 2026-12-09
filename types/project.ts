@@ -3,7 +3,7 @@ import type { RichTextContent } from '@graphcms/rich-text-types';
 /**
  * Project categories
  */
-export type Category = 'software' | 'fabrication' | 'art';
+export type Category = 'software' | 'fabrication' | 'art' | 'ai';
 
 /**
  * Image item displayed in project galleries

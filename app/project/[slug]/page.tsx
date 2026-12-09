@@ -8,7 +8,8 @@
  * - Project images in a grid layout
  */
 
-import { fetchProjects, GraphQLFetchError } from '@/lib/fetchProjects';
+import { GraphQLFetchError } from '@/lib/fetchProjects';
+import { getAllProjects } from '@/lib/localProjects';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import RichTextRenderer from '@/components/RichText';
@@ -24,7 +25,7 @@ export default async function ProjectPage({
   // Fetch all projects and find the one matching the slug
   let projects;
   try {
-    projects = await fetchProjects();
+    projects = await getAllProjects();
   } catch (error) {
     console.error('[ProjectPage] Failed to fetch projects:', error);
     // Return error UI

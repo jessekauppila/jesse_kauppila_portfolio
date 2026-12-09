@@ -150,19 +150,7 @@ export default function ProjectCardPro({
               </div>
               <div className="w-slider-nav w-round w-num"></div>
             </div>
-          ) : (
-            <div className="slide w-slide">
-              <div
-                style={{
-                  padding: '2rem',
-                  textAlign: 'center',
-                  color: '#999',
-                }}
-              >
-                No image available
-              </div>
-            </div>
-          )}
+          ) : null}
 
           {/* Project metadata and description */}
           <section className="section-3">
