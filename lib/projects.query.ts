@@ -19,7 +19,7 @@ export const PROJECTS_QUERY = /* GraphQL */ `
       client
       scope
       year
-      category # Enum: software | fabrication | art
+      category # Enum: software | fabrication | art | ai
       description {
         raw # JSON structure for rich text rendering (links, PDFs, formatting)
         text # Plain text fallback

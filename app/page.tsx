@@ -1,7 +1,9 @@
 //this is the main page
 
-import { GraphQLFetchError } from '@/lib/fetchProjects';
-import { getAllProjects } from '@/lib/localProjects';
+import {
+  fetchProjects,
+  GraphQLFetchError,
+} from '@/lib/fetchProjects';
 import ProjectSection from '@/components/ProjectSection';
 import ContactDropdown from '@/components/ContactDropdown';
 import Image from 'next/image';
@@ -12,7 +14,7 @@ export const revalidate = 60;
 export default async function HomePage() {
   let projects;
   try {
-    projects = await getAllProjects();
+    projects = await fetchProjects();
   } catch (error) {
     console.error('[HomePage] Failed to fetch projects:', error);
     // Return error UI
@@ -270,15 +272,14 @@ export default async function HomePage() {
                       vision, and design optimizations. At Joby I
                       began working in software development full time.
                       There I developed a manufacturing data analytics
-                      and visualization platform. I then built a
+                      and visualization platform. After that I built a
                       weather app for the Northwest Avalanche Center.
-                      Since 2026 I&apos;ve been a controls engineer at
-                      Thermo Systems, building SCADA systems for data
-                      centers and automating their commissioning with
-                      AI agents. I continue to work on a variety of
+                      Most recently I&apos;ve been working at Thermo
+                      Systems on the controls for AI data centers,
+                      where I&apos;ve been automating a lot of that
+                      work. I continue to work on a variety of
                       personal software, fabrication, and art
-                      projects, many of them about machines that
-                      sense, score, and learn.
+                      projects.
                     </p>
                   </section>
                 </div>
