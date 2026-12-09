@@ -1,5 +1,4 @@
-import type { Metadata } from 'next';
-import Script from 'next/script';
+import type { Metadata, Viewport } from 'next';
 import { IBM_Plex_Sans } from 'next/font/google';
 import './globals.css';
 
@@ -12,8 +11,16 @@ const plex = IBM_Plex_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Jesse Kauppila Portfolio',
-  description: 'Portfolio of Jesse Kauppila',
+  title: {
+    default: 'Jesse Kauppila | Robotics, industrial controls and AI automation',
+    template: '%s | Jesse Kauppila',
+  },
+  description:
+    'Projects in AI automation, industrial controls, robotics and digital fabrication by Jesse Kauppila.',
+};
+
+export const viewport: Viewport = {
+  themeColor: '#f7f7f4',
 };
 
 export default function RootLayout({
@@ -22,30 +29,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={plex.variable}
-      data-wf-page="690baa0cb1dfa04fed364b4d"
-      data-wf-site="690baa0bb1dfa04fed364af7"
-      suppressHydrationWarning
-    >
+    <html lang="en" className={plex.variable}>
+      <head>
+        {/* Project images are served from Hygraph's asset CDN */}
+        <link rel="preconnect" href="https://ap-south-1.graphassets.com" />
+      </head>
       <body>
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
         {children}
-        <Script
-          id="webflow-modules"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              !function(o,c){
-                var n=c.documentElement,t=" w-mod-";
-                n.className+=t+"js";
-                ("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch");
-              }(window,document);
-            `,
-          }}
-        />
-        <Script src="/jquery.min.js" strategy="afterInteractive" />
-        <Script src="/webflow.js" strategy="afterInteractive" />
       </body>
     </html>
   );
