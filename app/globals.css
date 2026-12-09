@@ -1,6 +1,7 @@
 @import './normalize.css';
 @import './webflow.css';
 @import './jesse-kauppila-portfolio.webflow.css';
+@import './site.css';
 
 /* Set 16:9 aspect ratio for slider-2 instead of fixed height */
 .slider-2.w-slider {
@@ -9,31 +10,6 @@
   width: 100%;
   /* Without this an image that is not 16:9 can stretch the frame taller */
   min-height: 0;
-}
-
-/* Stack text below images and remove slider margins below 765px */
-@media (max-width: 765px) {
-  .card .w-layout-grid.grid {
-    flex-direction: column !important;
-  }
-
-  .card .slider-2,
-  .card .slider-2.w-slider {
-    flex: 1 1 auto !important;
-    width: 100% !important;
-    margin: 0 !important;
-    margin-bottom: 0 !important;
-  }
-
-  /* Padding instead of margin: with width 100% the old 10px margin pushed
-     the text 10px past the card's clipped right edge. */
-  .card .section-3 {
-    flex: 1 1 auto !important;
-    box-sizing: border-box;
-    width: 100% !important;
-    margin: 0;
-    padding: 10px;
-  }
 }
 
 /* Ensure slider mask respects aspect ratio */
