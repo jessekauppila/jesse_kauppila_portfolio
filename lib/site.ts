@@ -4,12 +4,32 @@ import type { Project } from '@/types/project';
  *  the CMS entries stay untouched; delete a slug to bring it back. */
 export const HIDDEN_SLUGS = new Set(['plan-for-public-land', 'bench-design']);
 
+/** Employer work shown first, ahead of the category groups. */
+const LEAD_SLUGS = ['data-center-controls', 'joby'];
+
 /** Home page groups, in display order. */
-export const GROUPS = [
-  { id: 'ai', category: 'ai', title: 'AI and Automation' },
+const CATEGORY_GROUPS = [
+  { id: 'ai', category: 'ai', title: 'AI Projects' },
   { id: 'robotics', category: 'fabrication', title: 'Robotics and Fabrication' },
   { id: 'software', category: 'software', title: 'Software' },
 ] as const;
+
+export type Group = { id: string; title: string; projects: Project[] };
+
+/** Visible projects sorted into the home page groups; empty groups dropped. */
+export function groupProjects(projects: Project[]): Group[] {
+  const shown = visibleProjects(projects);
+  const lead = LEAD_SLUGS.flatMap((slug) => shown.filter((p) => p.slug === slug));
+  const rest = shown.filter((p) => !LEAD_SLUGS.includes(p.slug));
+  return [
+    { id: 'controls', title: 'Controls and Manufacturing Automation', projects: lead },
+    ...CATEGORY_GROUPS.map((g) => ({
+      id: g.id,
+      title: g.title,
+      projects: rest.filter((p) => p.category === g.category),
+    })),
+  ].filter((g) => g.projects.length > 0);
+}
 
 export const CONTACT = {
   email: 'jessekauppila@gmail.com',
@@ -49,8 +69,7 @@ export function visibleProjects(projects: Project[]): Project[] {
 
 /** Visible projects in the order the home page shows them. */
 export function orderProjects(projects: Project[]): Project[] {
-  const shown = visibleProjects(projects);
-  return GROUPS.flatMap((g) => shown.filter((p) => p.category === g.category));
+  return groupProjects(projects).flatMap((g) => g.projects);
 }
 
 /** Resized-image hint for an image that fills the content column. */

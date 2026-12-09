@@ -7,6 +7,7 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import ProjectFacts from '@/components/ProjectFacts';
 import RichTextRenderer from '@/components/RichText';
+import { FIGURES } from '@/components/figures';
 
 // Revalidate this page every 60 seconds
 export const revalidate = 60;
@@ -33,6 +34,7 @@ export default async function ProjectPage({ params }: Props) {
   const project = projects[index];
   const previous = projects[index - 1];
   const next = projects[index + 1];
+  const Figure = project.images.length === 0 ? FIGURES[project.slug] : undefined;
 
   return (
     <>
@@ -54,6 +56,12 @@ export default async function ProjectPage({ params }: Props) {
               <p>{project.descriptionText}</p>
             )}
           </div>
+
+          {Figure && (
+            <div className="project_images">
+              <Figure />
+            </div>
+          )}
 
           {project.images.length > 0 && (
             <div className="project_images">

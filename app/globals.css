@@ -180,38 +180,46 @@ a:hover {
 
 .group,
 .about {
-  padding-top: clamp(1.5rem, 4vw, 2.5rem);
+  padding-top: clamp(3.5rem, 8vw, 6rem);
 }
 
+#work > .group:first-child {
+  padding-top: clamp(1rem, 3vw, 2rem);
+}
+
+/* Large and light, so it never competes with the semibold project titles */
 .group_title {
-  padding-top: 0.875rem;
-  border-top: 2px solid var(--ink);
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.3;
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  font-size: clamp(1.875rem, 1.4rem + 2.2vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
 }
 
 /* ---------- Project row ---------- */
 
+/* Every project opens with a full-width rule and its title */
 .row {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   grid-template-areas:
-    'media head'
-    'media body';
+    'head media'
+    'body media';
   grid-template-rows: auto 1fr;
   column-gap: clamp(1.5rem, 3.5vw, 3rem);
-  padding-block: clamp(1.5rem, 3.5vw, 2.5rem);
-  border-bottom: 1px solid var(--line);
+  padding-block: 1.125rem clamp(3rem, 6vw, 4.5rem);
+  border-top: 1px solid var(--ink);
 }
 
 .row:last-child {
-  border-bottom: none;
+  padding-bottom: 0;
 }
 
 .row_media {
   grid-area: media;
   align-self: start;
+  margin-top: 0.375rem;
   background-color: #e9e9e4;
 }
 
@@ -227,14 +235,14 @@ a:hover {
 
 .row_body {
   grid-area: body;
-  margin-top: 1rem;
+  margin-top: 1.25rem;
 }
 
 .row_title {
-  font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
   font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.018em;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -249,13 +257,59 @@ a:hover {
 
 /* No image: title and facts on the left, summary on the right */
 .row--text {
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   grid-template-areas: 'head body';
   grid-template-rows: auto;
 }
 
 .row--text .row_body {
   margin-top: 0.25rem;
+}
+
+/* ---------- Drawn figures ---------- */
+
+.figure {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font);
+}
+
+.figure_ground {
+  fill: #ecece6;
+}
+
+.figure_box {
+  fill: var(--ground);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.figure_title {
+  fill: var(--ink);
+  font-size: 42px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.figure_note {
+  fill: var(--ink-2);
+  font-size: 30px;
+}
+
+.figure_note--accent {
+  fill: var(--accent);
+}
+
+.figure_line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.figure_line--accent {
+  stroke: var(--accent);
 }
 
 /* Opening lines only; the project page has the rest */
@@ -511,8 +565,8 @@ a:hover {
   .row--text {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      'media'
       'head'
+      'media'
       'body';
     grid-template-rows: auto;
   }
@@ -523,14 +577,11 @@ a:hover {
       'body';
   }
 
-  .row_head {
+  .row_media {
     margin-top: 1rem;
   }
 
-  .row--text .row_head {
-    margin-top: 0;
-  }
-
+  .row_body,
   .row--text .row_body {
     margin-top: 1rem;
   }

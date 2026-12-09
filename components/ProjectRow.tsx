@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Project } from '@/types/project';
 import ProjectFacts from '@/components/ProjectFacts';
 import RichTextRenderer from '@/components/RichText';
+import { FIGURES } from '@/components/figures';
 
 /**
  * One project on the home page: a still image beside the title, facts and
@@ -17,11 +18,19 @@ export default function ProjectRow({
 }) {
   const href = `/project/${project.slug}` as const;
   const cover = project.images[0];
+  const Figure = FIGURES[project.slug];
   const extraImages = project.images.length - 1;
 
   return (
-    <article className={cover ? 'row' : 'row row--text'}>
-      {cover && (
+    <article className={cover || Figure ? 'row' : 'row row--text'}>
+      <div className="row_head">
+        <h3 className="row_title">
+          <Link href={href}>{project.title}</Link>
+        </h3>
+        <ProjectFacts project={project} />
+      </div>
+
+      {cover ? (
         <Link href={href} className="row_media" tabIndex={-1} aria-hidden="true">
           <img
             src={cover.src}
@@ -34,14 +43,13 @@ export default function ProjectRow({
             fetchPriority={eager ? 'high' : 'auto'}
           />
         </Link>
+      ) : (
+        Figure && (
+          <div className="row_media">
+            <Figure />
+          </div>
+        )
       )}
-
-      <div className="row_head">
-        <h3 className="row_title">
-          <Link href={href}>{project.title}</Link>
-        </h3>
-        <ProjectFacts project={project} />
-      </div>
 
       <div className="row_body">
         <div className="row_summary rich">
