@@ -15,6 +15,7 @@ export type ImageItem = {
   height?: number; // Resized renditions, e.g. "…800 800w, …1600 1600w"
   alt?: string;
   caption?: string;
+  credit?: { text: string; href: string }; // Attribution for a licensed photo
 };
 
 /**

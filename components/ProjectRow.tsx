@@ -3,6 +3,7 @@ import type { Project } from '@/types/project';
 import ProjectFacts from '@/components/ProjectFacts';
 import RichTextRenderer from '@/components/RichText';
 import { FIGURES } from '@/components/figures';
+import Credit from '@/components/Credit';
 
 /**
  * One project on the home page: a still image beside the title, facts and
@@ -31,7 +32,8 @@ export default function ProjectRow({
       </div>
 
       {cover ? (
-        <Link href={href} className="row_media" tabIndex={-1} aria-hidden="true">
+        <div className="row_media">
+        <Link href={href} className="row_image" tabIndex={-1} aria-hidden="true">
           <img
             src={cover.src}
             srcSet={cover.srcSet}
@@ -43,6 +45,8 @@ export default function ProjectRow({
             fetchPriority={eager ? 'high' : 'auto'}
           />
         </Link>
+        {cover.credit && <Credit image={cover} />}
+        </div>
       ) : (
         Figure && (
           <div className="row_media">

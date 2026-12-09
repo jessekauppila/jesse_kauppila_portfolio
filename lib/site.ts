@@ -58,10 +58,24 @@ const IMAGE_ORDER: Record<string, { first?: string; last?: string }> = {
     first: 'sunrise-sunset_pairing_1_16x9.png',
     last: 'sunrise-sunset_1_16x9.png', // installation photo
   },
+  // Charles Ray's horse relief, now in the Met's permanent collection
+  quarra: { first: 'Quarra5_Ray_16x9.png' },
 };
 
 /** Images kept in this repo and shown ahead of a project's Hygraph images. */
 const LOCAL_COVERS: Record<string, Project['images'][number]> = {
+  // Stock photograph: no project site may be shown for this work
+  'data-center-controls': {
+    src: '/projects/data-center.webp',
+    alt: 'data-center.webp',
+    width: 1600,
+    height: 900,
+    caption: 'A hyperscale data center, for scale. Not a photograph of my work.',
+    credit: {
+      text: 'Photo: Chad Davis, CC BY 2.0, cropped',
+      href: 'https://commons.wikimedia.org/wiki/File:Google_Data_Center,_Council_Bluffs_Iowa_(49062863796).jpg',
+    },
+  },
   'nwac-weather-app': {
     src: '/projects/nwac-map.webp',
     alt: 'nwac-map.webp',

@@ -223,6 +223,22 @@ a:hover {
   background-color: #e9e9e4;
 }
 
+.row_image {
+  display: block;
+}
+
+.credit {
+  padding-top: 0.5rem;
+  background-color: var(--ground);
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.project_images figure {
+  margin: 0;
+}
+
 .row_media img {
   width: 100%;
   aspect-ratio: 16 / 9;

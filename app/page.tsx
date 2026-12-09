@@ -16,10 +16,8 @@ export default async function HomePage() {
       <main id="main">
         <div className="intro wrap">
           <p className="intro_text">
-            I have extensive experience at the cross section of design
-            engineering, custom complex robotic fabrication/manufacturing,
-            industrial controls, and software development. These are some
-            of the projects I&apos;ve been involved in.
+            I automate the controls work for AI data centers, and I come from
+            eight years of programming industrial robots.
           </p>
         </div>
 

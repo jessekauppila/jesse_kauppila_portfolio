@@ -8,6 +8,7 @@ import SiteFooter from '@/components/SiteFooter';
 import ProjectFacts from '@/components/ProjectFacts';
 import RichTextRenderer from '@/components/RichText';
 import { FIGURES } from '@/components/figures';
+import Credit from '@/components/Credit';
 
 // Revalidate this page every 60 seconds
 export const revalidate = 60;
@@ -34,7 +35,7 @@ export default async function ProjectPage({ params }: Props) {
   const project = projects[index];
   const previous = projects[index - 1];
   const next = projects[index + 1];
-  const Figure = project.images.length === 0 ? FIGURES[project.slug] : undefined;
+  const Figure = FIGURES[project.slug];
 
   return (
     <>
@@ -57,27 +58,33 @@ export default async function ProjectPage({ params }: Props) {
             )}
           </div>
 
-          {Figure && (
-            <div className="project_images">
-              <Figure />
-            </div>
-          )}
-
           {project.images.length > 0 && (
             <div className="project_images">
               {project.images.map((img, i) => (
-                <img
-                  key={img.src}
-                  src={img.src}
-                  srcSet={img.srcSet}
-                  sizes={FULL_WIDTH_SIZES}
-                  width={img.width}
-                  height={img.height}
-                  alt={`${project.title}, image ${i + 1} of ${project.images.length}`}
-                  loading={i === 0 ? 'eager' : 'lazy'}
-                  fetchPriority={i === 0 ? 'high' : 'auto'}
-                />
+                <figure key={img.src}>
+                  <img
+                    src={img.src}
+                    srcSet={img.srcSet}
+                    sizes={FULL_WIDTH_SIZES}
+                    width={img.width}
+                    height={img.height}
+                    alt={`${project.title}, image ${i + 1} of ${project.images.length}`}
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    fetchPriority={i === 0 ? 'high' : 'auto'}
+                  />
+                  {(img.caption || img.credit) && (
+                    <figcaption>
+                      <Credit image={img} />
+                    </figcaption>
+                  )}
+                </figure>
               ))}
+            </div>
+          )}
+
+          {Figure && (
+            <div className="project_images">
+              <Figure />
             </div>
           )}
         </article>

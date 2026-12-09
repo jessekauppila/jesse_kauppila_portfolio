@@ -49,7 +49,7 @@ function ControlsFigure() {
       viewBox="0 0 1600 900"
       className="figure"
       role="img"
-      aria-label="Diagram: for each new site, a skill and Python scripts set up and check the monitoring servers and produce a record. The scripts’ results go back to the skill for verification. The record goes back to the skill and on to commissioning."
+      aria-label="Diagram: for each new site, a skill and Python scripts set up and check the monitoring servers and produce a record. The scripts’ results go back to the skill for verification. The record goes back to the skill to improve it, and on to commissioning."
     >
       <rect width="1600" height="900" className="figure_ground" />
 
@@ -64,7 +64,7 @@ function ControlsFigure() {
       {/* The record feeds the skill */}
       <Arrow accent d="M1355 182V110H615V176" head="M603 162 615 176 627 162" />
       <text x="985" y="84" textAnchor="middle" className="figure_note figure_note--accent">
-        The record goes back to the skill
+        The record goes back to the skill to improve it
       </text>
 
       {/* The scripts' results go back to the skill to be verified */}
