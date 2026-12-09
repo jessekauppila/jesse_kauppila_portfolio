@@ -11,6 +11,7 @@ export type Category = 'software' | 'fabrication' | 'art' | 'ai';
 export type ImageItem = {
   src: string;
   srcSet?: string;
+  thumb?: string; // Small rendition for the home page image strip
   width?: number; // Original pixel size, used to reserve layout space
   height?: number; // Resized renditions, e.g. "…800 800w, …1600 1600w"
   alt?: string;
@@ -45,6 +46,7 @@ export type GraphQLImage = {
   fileName: string;
   width?: number | null;
   height?: number | null;
+  thumb?: string | null; // 320px-wide WebP
   small?: string | null; // 800px-wide WebP
   large?: string | null; // 1600px-wide WebP
 };

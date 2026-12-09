@@ -20,10 +20,16 @@ export default function ProjectRow({
   const href = `/project/${project.slug}` as const;
   const cover = project.images[0];
   const Figure = FIGURES[project.slug];
-  const extraImages = project.images.length - 1;
+  const total = project.images.length + (cover && Figure ? 1 : 0);
+  // Up to three more images, shown small so it is plain there is more to see
+  const strip = project.images.slice(1, 4).filter((img) => img.thumb);
+  const hidden = project.images.length - 1 - strip.length;
 
   return (
-    <article className={cover || Figure ? 'row' : 'row row--text'}>
+    <article
+      id={project.slug}
+      className={cover || Figure ? 'row' : 'row row--text'}
+    >
       <div className="row_head">
         <h3 className="row_title">
           <Link href={href}>{project.title}</Link>
@@ -46,6 +52,21 @@ export default function ProjectRow({
           />
         </Link>
         {cover.credit && <Credit image={cover} />}
+        {strip.length > 0 && (
+          <Link href={href} className="row_strip" tabIndex={-1} aria-hidden="true">
+            {strip.map((img) => (
+              <img
+                key={img.src}
+                src={img.thumb}
+                width={320}
+                height={180}
+                alt=""
+                loading="lazy"
+              />
+            ))}
+            {hidden > 0 && <span className="row_strip-more">+{hidden} more</span>}
+          </Link>
+        )}
         </div>
       ) : (
         Figure && (
@@ -64,9 +85,7 @@ export default function ProjectRow({
           )}
         </div>
         <Link href={href} className="row_more">
-          {extraImages > 0
-            ? `Full project, ${project.images.length} images`
-            : 'Full project'}
+          {total > 1 ? `Read more and see all ${total} images` : 'Read more'}
           <span className="visually-hidden">: {project.title}</span>
         </Link>
       </div>

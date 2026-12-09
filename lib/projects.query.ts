@@ -30,6 +30,12 @@ export const PROJECTS_QUERY = /* GraphQL */ `
         width
         height
         # Resized WebP renditions; originals are multi-megabyte PNGs
+        thumb: url(
+          transformation: {
+            image: { resize: { width: 320, fit: max } }
+            document: { output: { format: webp } }
+          }
+        )
         small: url(
           transformation: {
             image: { resize: { width: 800, fit: max } }

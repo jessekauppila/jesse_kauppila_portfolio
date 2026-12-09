@@ -27,6 +27,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return index < 0 ? {} : { title: projects[index].title };
 }
 
+function BackArrow() {
+  return (
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" className="crumb_arrow">
+      <path d="M9.5 3.5 5 8l4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const { projects, index } = await load(slug);
@@ -40,11 +48,24 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <>
       <SiteHeader />
+      <nav className="crumb" aria-label="Project">
+        <div className="crumb_inner wrap">
+          <Link href={`/#${project.slug}`} className="crumb_back">
+            <BackArrow />
+            All work
+          </Link>
+          <span className="crumb_title" aria-hidden="true">
+            {project.title}
+          </span>
+          {next && (
+            <Link href={`/project/${next.slug}`} className="crumb_next">
+              Next<span className="crumb_next-title">: {next.title}</span>
+            </Link>
+          )}
+        </div>
+      </nav>
       <main id="main">
         <article className="project wrap">
-          <p className="project_back">
-            <Link href="/#work">All work</Link>
-          </p>
           <header className="project_head">
             <h1 className="project_title">{project.title}</h1>
             <ProjectFacts project={project} />
@@ -98,7 +119,11 @@ export default async function ProjectPage({ params }: Props) {
           ) : (
             <span />
           )}
-          {next && (
+          <Link href={`/#${project.slug}`} className="pager_link pager_link--all">
+            <span className="pager_label">Back to</span>
+            All work
+          </Link>
+          {next ? (
             <Link
               href={`/project/${next.slug}`}
               className="pager_link pager_link--next"
@@ -106,6 +131,8 @@ export default async function ProjectPage({ params }: Props) {
               <span className="pager_label">Next</span>
               {next.title}
             </Link>
+          ) : (
+            <span />
           )}
         </nav>
       </main>
