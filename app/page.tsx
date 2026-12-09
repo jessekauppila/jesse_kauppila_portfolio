@@ -16,8 +16,11 @@ export default async function HomePage() {
       <main id="main">
         <div className="intro wrap">
           <p className="intro_text">
-            I automate the controls work for AI data centers, and I come from
-            eight years of programming industrial robots.
+            I automate the controls work for AI data centers. Before that I
+            spent eight years putting industrial robots to work: carving stone
+            for a sculpture now in the Met, polishing mirrored steel for the
+            artist behind Chicago&apos;s Bean, and laying carbon fiber for
+            electric air taxis at Joby Aviation.
           </p>
         </div>
 
