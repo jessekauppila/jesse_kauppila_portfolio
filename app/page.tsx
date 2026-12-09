@@ -20,8 +20,9 @@ export default async function HomePage() {
             Before that I spent eight years putting industrial robots to work:
             carving stone for a sculpture now in the Metropolitan Museum of
             Art in New York City, polishing mirrored steel for the artist
-            behind Chicago&apos;s Bean, and laying carbon fiber for electric
-            air taxis at Joby Aviation.
+            behind Chicago&apos;s Bean, and taking carbon fiber placement
+            robots from R&amp;D into production for Joby Aviation&apos;s
+            electric air taxis.
           </p>
         </div>
 
