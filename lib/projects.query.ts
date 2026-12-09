@@ -27,6 +27,8 @@ export const PROJECTS_QUERY = /* GraphQL */ `
       images {
         url # Original upload, kept as the fallback
         fileName
+        width
+        height
         # Resized WebP renditions; originals are multi-megabyte PNGs
         small: url(
           transformation: {

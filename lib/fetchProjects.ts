@@ -67,6 +67,8 @@ export async function fetchProjects(): Promise<Project[]> {
             img.small && img.large
               ? `${img.small} 800w, ${img.large} 1600w`
               : undefined,
+          width: img.width ?? undefined,
+          height: img.height ?? undefined,
           alt: img.fileName,
           caption: undefined,
         })),
