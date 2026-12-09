@@ -60,6 +60,8 @@ const IMAGE_ORDER: Record<string, { first?: string; last?: string }> = {
   },
   // Charles Ray's horse relief, now in the Met's permanent collection
   quarra: { first: 'Quarra5_Ray_16x9.png' },
+  // The fiber placement robot is the work; the aircraft is what it was for
+  joby: { first: 'Joby_Robot3_16x9.png' },
 };
 
 /** Images kept in this repo and shown ahead of a project's Hygraph images. */
