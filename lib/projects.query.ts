@@ -13,7 +13,7 @@
  */
 export const PROJECTS_QUERY = /* GraphQL */ `
   query Projects {
-    projects(orderBy: year_DESC, stage: PUBLISHED) {
+    projects(orderBy: year_DESC, stage: PUBLISHED, first: 100) {
       slug
       title
       client
