@@ -10,7 +10,7 @@ const LEAD_SLUGS = ['data-center-controls', 'joby'];
 /** Home page groups, in display order. */
 const CATEGORY_GROUPS = [
   { id: 'ai', category: 'ai', title: 'AI Projects' },
-  { id: 'robotics', category: 'fabrication', title: 'Robotics and Fabrication' },
+  { id: 'robotics', category: 'fabrication', title: 'Robotic Fabrication' },
   { id: 'software', category: 'software', title: 'Software' },
 ] as const;
 
@@ -22,7 +22,7 @@ export function groupProjects(projects: Project[]): Group[] {
   const lead = LEAD_SLUGS.flatMap((slug) => shown.filter((p) => p.slug === slug));
   const rest = shown.filter((p) => !LEAD_SLUGS.includes(p.slug));
   return [
-    { id: 'controls', title: 'Controls and Manufacturing Automation', projects: lead },
+    { id: 'controls', title: 'Industrial Controls and Robotics', projects: lead },
     ...CATEGORY_GROUPS.map((g) => ({
       id: g.id,
       title: g.title,
