@@ -1,5 +1,5 @@
 import { fetchProjects } from '@/lib/fetchProjects';
-import { GROUPS, HIDDEN_SLUGS } from '@/lib/site';
+import { GROUPS, visibleProjects } from '@/lib/site';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import ProjectRow from '@/components/ProjectRow';
@@ -8,9 +8,7 @@ import ProjectRow from '@/components/ProjectRow';
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const projects = (await fetchProjects()).filter(
-    (p) => !HIDDEN_SLUGS.has(p.slug)
-  );
+  const projects = visibleProjects(await fetchProjects());
   const groups = GROUPS.map((g) => ({
     ...g,
     projects: projects.filter((p) => p.category === g.category),
