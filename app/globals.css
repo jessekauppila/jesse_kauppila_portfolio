@@ -406,6 +406,11 @@ a:hover {
   gap: 0.75rem;
 }
 
+.facts a {
+  text-decoration-color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
 .facts dt {
   color: var(--ink-2);
 }

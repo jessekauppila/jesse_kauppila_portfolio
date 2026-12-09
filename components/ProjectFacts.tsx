@@ -1,8 +1,10 @@
 import type { Project } from '@/types/project';
+import { LIVE_SITES } from '@/lib/site';
 
 /** Tools and client, the fixed facts shown with every project. */
 export default function ProjectFacts({ project }: { project: Project }) {
-  if (!project.scope && !project.client) return null;
+  const site = LIVE_SITES[project.slug];
+  if (!project.scope && !project.client && !site) return null;
   return (
     <dl className="facts">
       {project.scope && (
@@ -15,6 +17,16 @@ export default function ProjectFacts({ project }: { project: Project }) {
         <div>
           <dt>Client</dt>
           <dd>{project.client}</dd>
+        </div>
+      )}
+      {site && (
+        <div>
+          <dt>Site</dt>
+          <dd>
+            <a href={site.href} target="_blank" rel="noopener noreferrer">
+              {site.label}
+            </a>
+          </dd>
         </div>
       )}
     </dl>

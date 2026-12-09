@@ -106,5 +106,18 @@ export function orderProjects(projects: Project[]): Project[] {
   return groupProjects(projects).flatMap((g) => g.projects);
 }
 
+/** Live sites for projects that have one, shown with the project's facts. */
+export const LIVE_SITES: Partial<Record<string, { label: string; href: string }>> = {
+  thicket: {
+    label: 'thicket-iota.vercel.app',
+    href: 'https://thicket-iota.vercel.app',
+  },
+  'sunrise-sunset': {
+    label: 'the-sunset-webcam-map.vercel.app',
+    href: 'https://the-sunset-webcam-map.vercel.app/',
+  },
+  vetta: { label: 'getvetta.ai', href: 'https://getvetta.ai/' },
+};
+
 /** Resized-image hint for an image that fills the content column. */
 export const FULL_WIDTH_SIZES = '(max-width: 1180px) 100vw, 1120px';
