@@ -78,6 +78,12 @@ const LOCAL_COVERS: Record<string, Project['images'][number]> = {
       href: 'https://commons.wikimedia.org/wiki/File:Google_Data_Center,_Council_Bluffs_Iowa_(49062863796).jpg',
     },
   },
+  vetta: {
+    src: '/projects/vetta-home.webp',
+    alt: 'vetta-home.webp',
+    width: 1600,
+    height: 900,
+  },
   'nwac-weather-app': {
     src: '/projects/nwac-map.webp',
     alt: 'nwac-map.webp',
