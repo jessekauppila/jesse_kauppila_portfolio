@@ -16,12 +16,18 @@ export default async function HomePage() {
       <main id="main">
         <div className="intro wrap">
           <p className="intro_text">
-            I automate the controls work for hyperscale AI data centers.
+            I automate the controls work for{' '}
+            <a href="#data-center-controls">hyperscale AI data centers</a>.
             Before that I spent eight years putting industrial robots to work:
-            carving stone for a sculpture now in the Metropolitan Museum of
-            Art in New York City, polishing mirrored steel for the artist
-            behind Chicago&apos;s Bean, and laying carbon fiber for electric
-            air taxis at Joby Aviation.
+            carving stone for{' '}
+            <a href="#quarra">
+              a sculpture now in the Metropolitan Museum of Art
+            </a>{' '}
+            in New York City, polishing{' '}
+            <a href="#performance-structures">mirrored steel sculptures</a> by
+            the artist behind Chicago&apos;s Bean, and taking{' '}
+            <a href="#joby">carbon fiber placement robots</a> from R&amp;D into
+            production for Joby Aviation&apos;s electric air taxis.
           </p>
         </div>
 
