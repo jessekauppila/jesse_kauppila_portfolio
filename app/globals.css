@@ -172,6 +172,16 @@ a:hover {
   text-wrap: pretty;
 }
 
+.intro_text a {
+  text-decoration-color: var(--ink-2);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.intro_text a:hover {
+  text-decoration-color: currentColor;
+}
+
 .intro_text {
   max-width: 46rem;
 }
