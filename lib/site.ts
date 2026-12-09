@@ -9,10 +9,15 @@ const LEAD_SLUGS = ['data-center-controls', 'joby'];
 
 /** Home page groups, in display order. */
 const CATEGORY_GROUPS = [
+  { id: 'software', category: 'software', title: 'Software' },
   { id: 'ai', category: 'ai', title: 'AI Projects' },
   { id: 'robotics', category: 'fabrication', title: 'Robotic Fabrication' },
-  { id: 'software', category: 'software', title: 'Software' },
 ] as const;
+
+/** Projects shown under a different group than their Hygraph category. */
+const CATEGORY_OVERRIDE: Record<string, Project['category']> = {
+  'sunrise-sunset': 'software',
+};
 
 export type Group = { id: string; title: string; projects: Project[] };
 
@@ -26,7 +31,9 @@ export function groupProjects(projects: Project[]): Group[] {
     ...CATEGORY_GROUPS.map((g) => ({
       id: g.id,
       title: g.title,
-      projects: rest.filter((p) => p.category === g.category),
+      projects: rest.filter(
+        (p) => (CATEGORY_OVERRIDE[p.slug] ?? p.category) === g.category
+      ),
     })),
   ].filter((g) => g.projects.length > 0);
 }
@@ -52,7 +59,19 @@ const IMAGE_ORDER: Record<string, { first?: string; last?: string }> = {
   },
 };
 
+/** Images kept in this repo and shown ahead of a project's Hygraph images. */
+const LOCAL_COVERS: Record<string, Project['images'][number]> = {
+  'nwac-weather-app': {
+    src: '/projects/nwac-map.webp',
+    alt: 'nwac-map.webp',
+    width: 1600,
+    height: 900,
+  },
+};
+
 function arrangeImages(project: Project): Project {
+  const cover = LOCAL_COVERS[project.slug];
+  if (cover) return { ...project, images: [cover, ...project.images] };
   const order = IMAGE_ORDER[project.slug];
   if (!order) return project;
   const rank = (name?: string) =>
