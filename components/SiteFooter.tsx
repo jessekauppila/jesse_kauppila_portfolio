@@ -20,6 +20,11 @@ export default function SiteFooter() {
             LinkedIn
           </a>
         </li>
+        <li>
+          <a href={CONTACT.art} target="_blank" rel="noopener noreferrer">
+            jessekauppila.art
+          </a>
+        </li>
         <li>{CONTACT.location}</li>
       </ul>
       <p className="site-foot_legal">

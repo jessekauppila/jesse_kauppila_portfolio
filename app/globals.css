@@ -594,6 +594,10 @@ a:hover {
     overflow: hidden;
   }
 
+  .site-nav {
+    gap: 0 1.125rem;
+  }
+
   .pager {
     grid-template-columns: 1fr;
   }

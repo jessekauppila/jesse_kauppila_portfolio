@@ -49,7 +49,7 @@ function ControlsFigure() {
       viewBox="0 0 1600 900"
       className="figure"
       role="img"
-      aria-label="Diagram: for each new site, a skill and Python scripts set up and check the monitoring servers and produce a record. The record goes back to the skill, then into a presentation, then into commissioning."
+      aria-label="Diagram: for each new site, a skill and Python scripts set up and check the monitoring servers and produce a record. The scripts’ results go back to the skill for verification. The record goes back to the skill and on to commissioning."
     >
       <rect width="1600" height="900" className="figure_ground" />
 
@@ -67,11 +67,15 @@ function ControlsFigure() {
         The record goes back to the skill
       </text>
 
-      {/* ...and carries on to presentation and commissioning */}
-      <Arrow d="M1355 468V602" head="M1344 590 1355 602 1366 590" />
-      <Node x={1195} y={610} height={190} title="Presentation" note={['Built from the record']} />
-      <Arrow d="M1187 705H1153" head="M1165 694 1153 705 1165 716" />
-      <Node x={825} y={610} height={190} title="Commissioning" />
+      {/* The scripts' results go back to the skill to be verified */}
+      <Arrow accent d="M985 468V540H615V474" head="M603 488 615 474 627 488" />
+      <text x="800" y="586" textAnchor="middle" className="figure_note figure_note--accent">
+        Results go back to the skill for verification
+      </text>
+
+      {/* ...and the record carries on to commissioning */}
+      <Arrow d="M1355 468V642" head="M1344 630 1355 642 1366 630" />
+      <Node x={1195} y={650} height={120} title="Commissioning" />
     </svg>
   );
 }

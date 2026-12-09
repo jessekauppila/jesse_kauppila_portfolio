@@ -14,13 +14,16 @@ export default function SiteHeader({ home = false }: { home?: boolean }) {
           <Link href="/">Jesse Kauppila</Link>
         </Name>
         <p className="ident_role">
-          Robotics, industrial controls and AI automation
+          Industrial controls/robotics, web development, AI automation
         </p>
       </div>
       <nav className="site-nav" aria-label="Primary">
         <Link href="/#work">Work</Link>
         <Link href="/#about">About</Link>
         <a href={`mailto:${CONTACT.email}`}>Email</a>
+        <a href={CONTACT.art} target="_blank" rel="noopener noreferrer">
+          Art
+        </a>
         <a href={CONTACT.github} target="_blank" rel="noopener noreferrer">
           GitHub
         </a>

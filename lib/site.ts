@@ -9,7 +9,7 @@ const LEAD_SLUGS = ['data-center-controls', 'joby'];
 
 /** Home page groups, in display order. */
 const CATEGORY_GROUPS = [
-  { id: 'software', category: 'software', title: 'Software' },
+  { id: 'software', category: 'software', title: 'Web Development' },
   { id: 'ai', category: 'ai', title: 'AI Projects' },
   { id: 'robotics', category: 'fabrication', title: 'Robotic Fabrication' },
 ] as const;
@@ -44,6 +44,7 @@ export const CONTACT = {
   phoneHref: 'tel:+15108669737',
   github: 'https://github.com/jessekauppila',
   linkedin: 'https://linkedin.com/in/jessekauppila',
+  art: 'https://jessekauppila.art/',
   location: 'Bellingham, WA',
 };
 
