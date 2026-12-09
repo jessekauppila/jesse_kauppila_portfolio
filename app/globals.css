@@ -23,9 +23,14 @@
     margin-bottom: 0 !important;
   }
 
+  /* Padding instead of margin: with width 100% the old 10px margin pushed
+     the text 10px past the card's clipped right edge. */
   .card .section-3 {
     flex: 1 1 auto !important;
+    box-sizing: border-box;
     width: 100% !important;
+    margin: 0;
+    padding: 10px;
   }
 }
 
