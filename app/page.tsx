@@ -6,7 +6,12 @@ import {
 } from '@/lib/fetchProjects';
 import ProjectSection from '@/components/ProjectSection';
 import ContactDropdown from '@/components/ContactDropdown';
+import ContactLinks from '@/components/ContactLinks';
 import Image from 'next/image';
+
+// Published projects left off the home page. Hidden here, not in Hygraph,
+// so the CMS entries stay untouched; delete a slug to bring it back.
+const HIDDEN_SLUGS = new Set(['plan-for-public-land', 'bench-design']);
 
 // Revalidate this page every 60 seconds
 export const revalidate = 60;
@@ -40,11 +45,10 @@ export default async function HomePage() {
     );
   }
 
-  const ai = projects.filter((p) => p.category === 'ai');
-  const software = projects.filter((p) => p.category === 'software');
-  const fab = projects.filter((p) => p.category === 'fabrication');
-  const art = projects.filter((p) => p.category === 'art');
-  //const software = projects.filter((p) => p.category === 'software');
+  const shown = projects.filter((p) => !HIDDEN_SLUGS.has(p.slug));
+  const ai = shown.filter((p) => p.category === 'ai');
+  const software = shown.filter((p) => p.category === 'software');
+  const fab = shown.filter((p) => p.category === 'fabrication');
 
   return (
     <>
@@ -104,7 +108,7 @@ export default async function HomePage() {
               </div>
               <div
                 data-brand-name="true"
-                className="paragraph_large margin-bottom_none"
+                className="nav_brand-name"
               >
                 Jesse Kauppila
               </div>
@@ -116,24 +120,23 @@ export default async function HomePage() {
                 role="list"
                 className="nav_menu-list w-list-unstyled"
               >
-                <li className="nav_menu-list-item">
-                  <a
-                    href="#ai"
-                    className="nav_link on-accent-primary w-inline-block"
-                  >
-                    <div>AI/Automation</div>
-                  </a>
-                </li>
+                {ai.length > 0 && (
+                  <li className="nav_menu-list-item">
+                    <a
+                      href="#ai"
+                      className="nav_link on-accent-primary w-inline-block"
+                    >
+                      <div>AI/Automation</div>
+                    </a>
+                  </li>
+                )}
 
                 <li className="nav_menu-list-item">
                   <a
                     href="#fabrication"
                     className="nav_link on-accent-primary w-inline-block"
                   >
-                    <div>
-                      Design/Fabrication
-                      {/* Manufacturing/Fabrication/Design/Robotics */}
-                    </div>
+                    <div>Robotics/Fabrication</div>
                   </a>
                 </li>
 
@@ -200,102 +203,69 @@ export default async function HomePage() {
           </div>
         </div>
       </div>
-      <section className="section-2">
-        <div className="container">
-          <div
-            id="w-node-_4a9414b7-ae42-3064-7d06-d31acfde2a8f-cfde2a8c"
-            className="header w-node-_180372cf-ab25-c091-8fda-3f31a262591d-ed364b4d"
-          >
-            <div
-              id="w-node-_3ad870d0-35be-1d61-bcd5-f2b25220ad3c-5220ad31"
-              className="w-layout-grid grid_3-col gap-xsmall text-align_center w-node-a39f0861-f2f8-8cd2-42f5-143f527e0dda-ed364b4d"
-            >
-              <div
-                id="w-node-_4a9414b7-ae42-3064-7d06-d31acfde2a8f-cfde2a8c"
-                className="header w-node-b016f715-7923-3c45-50ce-6d4d3fdf6049-ed364b4d"
-              >
-                <h1 className="heading_h1">Project Portfolio</h1>
-                <p className="paragraph">
-                  I have extensive experience at the cross section of
-                  design engineering, custom complex robotic
-                  fabrication/manufacturing, industrial controls, and
-                  software development.
-                  These are some of the projects I&apos;ve been
-                  involved in.
-                  <br />
-                  <br />
-                  <br />‍
-                </p>
-              </div>
-              <section></section>
-            </div>
+      <main>
+        <header className="hero">
+          <div className="wrap">
+            <h1 className="hero_name">Jesse Kauppila</h1>
+            <p className="hero_line">
+              Robotics, industrial controls and AI automation.
+            </p>
+            <p className="hero_intro">
+              I have extensive experience at the cross section of design
+              engineering, custom complex robotic
+              fabrication/manufacturing, industrial controls, and software
+              development. These are some of the projects I&apos;ve been
+              involved in.
+            </p>
+            <ContactLinks />
           </div>
-        </div>
-      </section>
+        </header>
 
-      <ProjectSection
-        id="ai"
-        title="AI and Automation Projects"
-        projects={ai}
-      />
+        <ProjectSection
+          id="ai"
+          title="AI and Automation"
+          projects={ai}
+        />
 
-      <ProjectSection
-        id="fabrication"
-        title="Fabrication Projects"
-        projects={fab}
-      />
-      {/* <ProjectSection title="Art Projects" projects={art} /> */}
+        <ProjectSection
+          id="fabrication"
+          title="Robotics and Fabrication"
+          projects={fab}
+        />
 
-      <ProjectSection
-        id="software"
-        title="Software Projects"
-        projects={software}
-      />
+        <ProjectSection id="software" title="Software" projects={software} />
 
-      <section id="about">
-        <div className="container">
-          <div className="container">
-            <div className="w-layout-grid grid_3-col gap-xsmall text-align_center">
-              <div className="card card_body padding-bottom_none on-secondary">
-                <div className="flex_vertical gap-small height_100percent">
-                  <section className="section-1">
-                    <h1 className="heading_h1 heading_h2">About</h1>
-                    <p className="paragraph_large">
-                      While getting an MFA at Carnegie Mellon my art
-                      projects led me to the power of robotics. I then
-                      began a career using robots professionally to
-                      fabricate a variety of art and architectural
-                      projects. That work led to aerospace research
-                      and development at Joby Aviation. To help with
-                      these projects I developed a variety of software
-                      tools including robotic simulations, computer
-                      vision, and design optimizations. At Joby I
-                      began working in software development full time.
-                      There I developed a manufacturing data analytics
-                      and visualization platform. After that I built a
-                      weather app for the Northwest Avalanche Center.
-                      Most recently I&apos;ve been working at Thermo
-                      Systems on the controls for AI data centers,
-                      where I&apos;ve been automating a lot of that
-                      work. I continue to work on a variety of
-                      personal software, fabrication, and art
-                      projects.
-                    </p>
-                  </section>
-                </div>
-              </div>
-            </div>
+        <section id="about" className="about">
+          <div className="wrap">
+            <h2 className="section-title">About</h2>
+            <p className="about_text">
+              While getting an MFA at Carnegie Mellon my art projects led
+              me to the power of robotics. I then began a career using
+              robots professionally to fabricate a variety of art and
+              architectural projects. That work led to aerospace research
+              and development at Joby Aviation. To help with these
+              projects I developed a variety of software tools including
+              robotic simulations, computer vision, and design
+              optimizations. At Joby I began working in software
+              development full time. There I developed a manufacturing
+              data analytics and visualization platform. After that I
+              built a weather app for the Northwest Avalanche Center. Most
+              recently I&apos;ve been working at Thermo Systems on the
+              controls for AI data centers, where I&apos;ve been
+              automating a lot of that work. I continue to work on a
+              variety of personal software, fabrication, and art projects.
+            </p>
           </div>
-        </div>
-      </section>
-      <footer className="footer">
-        <div className="container">
-          <div className="footer_bottom">
-            <div className="text-color_secondary">
-              © {new Date().getFullYear()} Jesse Kauppila. All rights reserved.
-            </div>
-            <div className="text-color_secondary"></div>
-          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="wrap">
+          <ContactLinks showLocation />
+          <p className="site-footer_legal">
+            © {new Date().getFullYear()} Jesse Kauppila. All rights
+            reserved.
+          </p>
         </div>
       </footer>
     </>

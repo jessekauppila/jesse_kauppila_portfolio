@@ -12,31 +12,15 @@ export default function ProjectSection({
 }) {
   if (!projects.length) return null;
   return (
-    <>
-      <style>{`
-        .project-section-container {
-          padding-left: 0.5rem !important;
-          padding-right: 0.5rem !important;
-        }
-        @media (min-width: 768px) {
-          .project-section-container {
-            padding-left: 1rem !important;
-            padding-right: 1rem !important;
-          }
-        }
-      `}</style>
-      <section id={id}>
-        <div className="container project-section-container">
-          <div className="container project-section-container">
-            <h1 className="heading_h1">{title}</h1>
-            <div className="w-layout-grid grid_3-col gap-xsmall text-align_center">
-              {projects.map((p) => (
-                <ProjectCardPro key={p.slug} project={p} />
-              ))}
-            </div>
-          </div>
+    <section id={id} className="project-section">
+      <div className="wrap">
+        <h2 className="section-title">{title}</h2>
+        <div className="project-list">
+          {projects.map((p) => (
+            <ProjectCardPro key={p.slug} project={p} />
+          ))}
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }
