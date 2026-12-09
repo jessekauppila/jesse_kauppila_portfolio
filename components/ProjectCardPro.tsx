@@ -135,6 +135,8 @@ export default function ProjectCardPro({
                   >
                     <img
                       src={img.src}
+                      srcSet={img.srcSet}
+                      sizes="(max-width: 765px) 100vw, min(75vw, 900px)"
                       alt={img.alt || ''}
                       loading={index === 0 ? 'eager' : 'lazy'}
                       className="slider-image"

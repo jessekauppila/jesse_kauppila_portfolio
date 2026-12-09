@@ -61,7 +61,12 @@ export async function fetchProjects(): Promise<Project[]> {
       images: (p.images ?? [])
         .filter((img) => img && img.url) // Filter out images without valid URLs
         .map((img) => ({
-          src: img.url,
+          // Browsers that read srcSet never request the original
+          src: img.large ?? img.url,
+          srcSet:
+            img.small && img.large
+              ? `${img.small} 800w, ${img.large} 1600w`
+              : undefined,
           alt: img.fileName,
           caption: undefined,
         })),

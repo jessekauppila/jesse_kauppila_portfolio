@@ -10,6 +10,7 @@ export type Category = 'software' | 'fabrication' | 'art' | 'ai';
  */
 export type ImageItem = {
   src: string;
+  srcSet?: string; // Resized renditions, e.g. "…800 800w, …1600 1600w"
   alt?: string;
   caption?: string;
 };
@@ -39,6 +40,8 @@ export type Project = {
 export type GraphQLImage = {
   url: string;
   fileName: string;
+  small?: string | null; // 800px-wide WebP
+  large?: string | null; // 1600px-wide WebP
 };
 
 /**
