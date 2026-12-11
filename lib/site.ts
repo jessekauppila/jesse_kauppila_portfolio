@@ -9,15 +9,13 @@ const LEAD_SLUGS = ['data-center-controls', 'joby'];
 
 /** Home page groups, in display order. */
 const CATEGORY_GROUPS = [
-  { id: 'software', category: 'software', title: 'Web Development' },
   { id: 'ai', category: 'ai', title: 'AI Projects' },
+  { id: 'software', category: 'software', title: 'Web Development' },
   { id: 'robotics', category: 'fabrication', title: 'Robotic Fabrication' },
 ] as const;
 
 /** Projects shown under a different group than their Hygraph category. */
-const CATEGORY_OVERRIDE: Record<string, Project['category']> = {
-  'sunrise-sunset': 'software',
-};
+const CATEGORY_OVERRIDE: Record<string, Project['category']> = {};
 
 export type Group = { id: string; title: string; projects: Project[] };
 
@@ -54,10 +52,6 @@ export const CONTACT = {
  * the CMS entries stay untouched.
  */
 const IMAGE_ORDER: Record<string, { first?: string; last?: string }> = {
-  'sunrise-sunset': {
-    first: 'sunrise-sunset_pairing_1_16x9.png',
-    last: 'sunrise-sunset_1_16x9.png', // installation photo
-  },
   // Charles Ray's horse relief, now in the Met's permanent collection
   quarra: { first: 'Quarra5_Ray_16x9.png' },
   // The fiber placement robot is the work; the aircraft is what it was for
@@ -121,8 +115,8 @@ export const LIVE_SITES: Partial<Record<string, { label: string; href: string }>
     href: 'https://thicket-iota.vercel.app',
   },
   'sunrise-sunset': {
-    label: 'the-sunset-webcam-map.vercel.app',
-    href: 'https://the-sunset-webcam-map.vercel.app/',
+    label: 'sunrisesunset.studio',
+    href: 'https://www.sunrisesunset.studio',
   },
   vetta: { label: 'getvetta.ai', href: 'https://getvetta.ai/' },
 };

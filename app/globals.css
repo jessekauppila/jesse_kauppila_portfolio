@@ -186,6 +186,25 @@ a:hover {
   max-width: 46rem;
 }
 
+/* What I'm working on now: body size, so the opening paragraph stays the lead */
+.intro_now {
+  max-width: 44rem;
+  margin-top: 1.5rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.intro_now a {
+  text-decoration-color: var(--ink-2);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.intro_now a:hover {
+  text-decoration-color: currentColor;
+}
+
 /* ---------- Groups ---------- */
 
 .group,

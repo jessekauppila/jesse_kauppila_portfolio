@@ -1,5 +1,5 @@
 import { fetchProjects } from '@/lib/fetchProjects';
-import { groupProjects } from '@/lib/site';
+import { CONTACT, groupProjects } from '@/lib/site';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import ProjectRow from '@/components/ProjectRow';
@@ -28,6 +28,15 @@ export default async function HomePage() {
             the artist behind Chicago&apos;s Bean, and taking{' '}
             <a href="#joby">carbon fiber placement robots</a> from R&amp;D into
             production for Joby Aviation&apos;s electric air taxis.
+          </p>
+          <p className="intro_now">
+            On my own time I&apos;m building machines that sense, score and
+            learn: <a href="#sunrise-sunset">a camera network</a> with a model
+            I trained that picks the best sunrise and sunset happening right
+            now, and <a href="#ribbon">an arm that will learn to swing a
+            ribbon</a>, planned on an SO-101 with LeRobot. If you work on
+            robot learning, open hardware or camera networks, I&apos;d like to
+            compare notes: <a href={`mailto:${CONTACT.email}`}>email me</a>.
           </p>
         </div>
 
