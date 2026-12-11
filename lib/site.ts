@@ -121,5 +121,37 @@ export const LIVE_SITES: Partial<Record<string, { label: string; href: string }>
   vetta: { label: 'getvetta.ai', href: 'https://getvetta.ai/' },
 };
 
+export type Recording = {
+  title: string;
+  caption: string;
+  /** Path under public/ */
+  file: string;
+  size: string;
+};
+
+/**
+ * Rerun recordings shown on a project's page, after its images. The files
+ * were written by SDK 0.44.0; keep @rerun-io/web-viewer-react on the same
+ * version or the viewer may not read them.
+ */
+export const RECORDINGS: Partial<Record<string, Recording[]>> = {
+  ribbon: [
+    {
+      title: 'The ribbon model on a 60 cm figure-eight',
+      caption:
+        'Simulation. The stick tip traces a 60 cm figure-eight at 1.5 m/s for ten seconds and the model predicts where a one metre ribbon goes.',
+      file: '/recordings/ribbon-model-figure-eight-60cm.rrd',
+      size: '2.4 MB',
+    },
+    {
+      title: 'The video reader on a synthetic clip',
+      caption:
+        'A test on a computer-made clip, not a real ribbon. The OpenCV reader finds the ribbon\u2019s line and tip in each frame, and the model\u2019s prediction is drawn against it.',
+      file: '/recordings/ribbon-reader-synthetic-clip.rrd',
+      size: '2.5 MB',
+    },
+  ],
+};
+
 /** Resized-image hint for an image that fills the content column. */
 export const FULL_WIDTH_SIZES = '(max-width: 1180px) 100vw, 1120px';
