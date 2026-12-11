@@ -135,6 +135,22 @@ export type Recording = {
  * version or the viewer may not read them.
  */
 export const RECORDINGS: Partial<Record<string, Recording[]>> = {
+  figment: [
+    {
+      title: 'One cube, layer by layer',
+      caption:
+        'Simulated, not built. One of the cubes I picked, replayed one shake at a time: 3,893 bricks in 40 layers. Drag to turn it.',
+      file: '/recordings/figment-cube-layer-by-layer.rrd',
+      size: '0.3 MB',
+    },
+    {
+      title: 'Eight cubes I picked',
+      caption:
+        'Simulated, not built. The eight cubes I marked on the rating page on the first night, seen from the front.',
+      file: '/recordings/figment-eight-picks.rrd',
+      size: '0.3 MB',
+    },
+  ],
   ribbon: [
     {
       title: 'The ribbon model on a 60 cm figure-eight',
