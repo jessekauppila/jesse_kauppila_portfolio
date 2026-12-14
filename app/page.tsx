@@ -1,5 +1,5 @@
 import { fetchProjects } from '@/lib/fetchProjects';
-import { CONTACT, groupProjects } from '@/lib/site';
+import { CLIENT_STORIES, CONTACT, groupProjects } from '@/lib/site';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import ProjectRow from '@/components/ProjectRow';
@@ -66,22 +66,48 @@ export default async function HomePage() {
           <h2 id="about-title" className="group_title">
             About
           </h2>
-          <p className="about_text">
-            While getting an MFA at Carnegie Mellon my art projects led me to
-            the power of robotics. I then began a career using robots
-            professionally to fabricate a variety of art and architectural
-            projects. That work led to aerospace research and development at
-            Joby Aviation. To help with these projects I developed a variety
-            of software tools including robotic simulations, computer vision,
-            and design optimizations. At Joby I began working in software
-            development full time. There I developed a manufacturing data
-            analytics and visualization platform. After that I built a weather
-            app for the Northwest Avalanche Center. Most recently I&apos;ve
-            been working at Thermo Systems on the controls for AI data
-            centers, where I&apos;ve been automating a lot of that work. I
-            continue to work on a variety of personal software, fabrication,
-            and art projects.
+          <div className="about_text">
+            <p>
+              I make one-of-a-kind machines work. I found robots in an MFA
+              program at Carnegie Mellon, then spent years programming KUKA
+              and ABB arms to fabricate sculpture and architecture, on
+              projects for Anish Kapoor, Charles Ray and Cliff Garten. Every
+              job was a first: new geometry, new material, no playbook.
+            </p>
+            <p>
+              At Joby Aviation I helped take robotic fiber placement from
+              R&amp;D into production and built the manufacturing data
+              platform, working between design, manufacturing, business and
+              controls teams. Since then I built a forecasting app with the
+              Northwest Avalanche Center, and I now automate controls
+              commissioning for AI data centers, on site with the teams who
+              run them.
+            </p>
+            <p>
+              On my own time I build closed-loop machines and record them in
+              Rerun. If you work on robot learning, open hardware or camera
+              networks, I&apos;d like to compare notes.
+            </p>
+          </div>
+
+          <h3 id="clients" className="about_subtitle">
+            How I work with clients
+          </h3>
+          <p className="about_lead">
+            My clients have been artists with a sculpture that had never been
+            made, engineers with an aircraft part that had never been
+            automated, and site teams with a data center that had to go live.
+            The work is the same each time: learn their problem on site, build
+            the thing that solves it, and stay until it runs.
           </p>
+          <dl className="stories">
+            {CLIENT_STORIES.map((story) => (
+              <div key={story.setting}>
+                <dt>{story.setting}</dt>
+                <dd>{story.text}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
       </main>
       <SiteFooter />

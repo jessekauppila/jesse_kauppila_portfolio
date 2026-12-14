@@ -39,14 +39,19 @@ export default function ProjectRow({
 
       {cover ? (
         <div className="row_media">
-        <Link href={href} className="row_image" tabIndex={-1} aria-hidden="true">
+        <Link
+          href={href}
+          className="row_image"
+          tabIndex={-1}
+          aria-hidden={cover.alt ? undefined : true}
+        >
           <img
             src={cover.src}
             srcSet={cover.srcSet}
             sizes="(max-width: 820px) 100vw, 660px"
             width={1600}
             height={900}
-            alt=""
+            alt={cover.alt ?? ''}
             loading={eager ? 'eager' : 'lazy'}
             fetchPriority={eager ? 'high' : 'auto'}
           />

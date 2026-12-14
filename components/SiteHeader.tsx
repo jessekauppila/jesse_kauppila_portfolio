@@ -14,7 +14,9 @@ export default function SiteHeader({ home = false }: { home?: boolean }) {
           <Link href="/">Jesse Kauppila</Link>
         </Name>
         <p className="ident_role">
-          Industrial controls/robotics, web development, AI automation
+          I make one-of-a-kind machines work: robots for sculpture and
+          aircraft, controls for AI data centers, and machines that sense,
+          score and learn.
         </p>
       </div>
       <nav className="site-nav" aria-label="Primary">

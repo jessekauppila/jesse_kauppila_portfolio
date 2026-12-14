@@ -91,7 +91,10 @@ export default async function ProjectPage({ params }: Props) {
                     sizes={FULL_WIDTH_SIZES}
                     width={img.width}
                     height={img.height}
-                    alt={`${project.title}, image ${i + 1} of ${project.images.length}`}
+                    alt={
+                      img.alt ??
+                      `${project.title}, image ${i + 1} of ${project.images.length}`
+                    }
                     loading={i === 0 ? 'eager' : 'lazy'}
                     fetchPriority={i === 0 ? 'high' : 'auto'}
                   />

@@ -138,6 +138,7 @@ a:hover {
 }
 
 .ident_role {
+  max-width: 36rem;
   margin-top: 0.2rem;
   color: var(--ink-2);
   font-size: 1rem;
@@ -477,6 +478,51 @@ a:hover {
   text-wrap: pretty;
 }
 
+.about_text p + p {
+  margin-top: 1em;
+}
+
+.about_subtitle {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.about_lead {
+  max-width: 44rem;
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* One story per setting: the setting on the left, the account beside it */
+.stories {
+  max-width: 54rem;
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.stories > div {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 0.25rem 2rem;
+  padding-block: 0.875rem;
+  border-top: 1px solid var(--line);
+}
+
+.stories dt {
+  font-weight: 600;
+}
+
+.stories dd {
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
 /* ---------- Footer ---------- */
 
 .site-foot {
@@ -684,6 +730,10 @@ a:hover {
 }
 
 @media (max-width: 640px) {
+  .stories > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .recording_frame {
     aspect-ratio: 3 / 4;
   }
