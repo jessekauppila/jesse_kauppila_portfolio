@@ -16,7 +16,15 @@ export default async function HomePage() {
       <main id="main">
         <div className="intro wrap">
           <p className="intro_text">
-            I automate the controls work for{' '}
+            On my own time I build machines that sense, score and learn:{' '}
+            <a href="#sunrise-sunset">a camera network</a> with a model I
+            trained that picks the best sunrise and sunset happening right
+            now, and{' '}
+            <a href="#ribbon">an arm that will learn to swing a ribbon</a>,
+            planned on an SO-101 with LeRobot.
+          </p>
+          <p className="intro_now">
+            For work I automate the controls for{' '}
             <a href="#data-center-controls">hyperscale AI data centers</a>.
             Before that I spent eight years putting industrial robots to work:
             carving stone for{' '}
@@ -30,13 +38,9 @@ export default async function HomePage() {
             production for Joby Aviation&apos;s electric air taxis.
           </p>
           <p className="intro_now">
-            On my own time I&apos;m building machines that sense, score and
-            learn: <a href="#sunrise-sunset">a camera network</a> with a model
-            I trained that picks the best sunrise and sunset happening right
-            now, and <a href="#ribbon">an arm that will learn to swing a
-            ribbon</a>, planned on an SO-101 with LeRobot. If you work on
-            robot learning, open hardware or camera networks, I&apos;d like to
-            compare notes: <a href={`mailto:${CONTACT.email}`}>email me</a>.
+            If you work on robot learning, open hardware or camera networks,
+            I&apos;d like to compare notes:{' '}
+            <a href={`mailto:${CONTACT.email}`}>email me</a>.
           </p>
         </div>
 
@@ -85,8 +89,7 @@ export default async function HomePage() {
             </p>
             <p>
               On my own time I build closed-loop machines and record them in
-              Rerun. If you work on robot learning, open hardware or camera
-              networks, I&apos;d like to compare notes.
+              Rerun.
             </p>
           </div>
 

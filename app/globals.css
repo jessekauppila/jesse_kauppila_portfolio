@@ -187,13 +187,17 @@ a:hover {
   max-width: 46rem;
 }
 
-/* What I'm working on now: body size, so the opening paragraph stays the lead */
+/* Career summary and invitation: body size, so the opening paragraph stays the lead */
 .intro_now {
   max-width: 44rem;
   margin-top: 1.5rem;
   font-size: 1.125rem;
   line-height: 1.6;
   letter-spacing: 0;
+}
+
+.intro_now + .intro_now {
+  margin-top: 1rem;
 }
 
 .intro_now a {

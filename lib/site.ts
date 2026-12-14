@@ -244,7 +244,11 @@ export const CLIENT_STORIES: { setting: string; text: string }[] = [
   },
   {
     setting: 'Art and architecture fabrication',
-    text: 'Artists and studios came with a design that had never been made. I turned each one into robot toolpaths and a finished object. At Quarra Stone I was also the project manager, and I brought in Charles Ray as a client. His horse relief is now in the Metropolitan Museum of Art.',
+    text: 'Artists and studios came with a design that had never been made. I turned each one into robot toolpaths and a finished object. At Quarra Stone I was also the project manager, and I brought in Charles Ray as a client. His work added about $1 million to a shop whose annual budget was about $3 million, and his horse relief is now in the Metropolitan Museum of Art.',
+  },
+  {
+    setting: 'Public art',
+    text: 'Each of Catherine Wagner\u2019s public art projects needed fabricators, architects, engineers, programmers and a city council to agree. As her studio manager I carried her vision to all of them, in person and in writing, and managed the design, budget and fabrication. I managed six projects up and down the west coast.',
   },
   {
     setting: 'Joby Aviation',
