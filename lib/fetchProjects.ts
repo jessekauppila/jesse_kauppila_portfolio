@@ -70,7 +70,7 @@ export async function fetchProjects(): Promise<Project[]> {
           thumb: img.thumb ?? undefined,
           width: img.width ?? undefined,
           height: img.height ?? undefined,
-          alt: img.fileName,
+          fileName: img.fileName,
           caption: undefined,
         })),
     }));

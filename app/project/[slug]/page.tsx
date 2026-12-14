@@ -2,13 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fetchProjects } from '@/lib/fetchProjects';
-import { FULL_WIDTH_SIZES, orderProjects } from '@/lib/site';
+import { FULL_WIDTH_SIZES, RECORDINGS, orderProjects } from '@/lib/site';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import ProjectFacts from '@/components/ProjectFacts';
 import RichTextRenderer from '@/components/RichText';
 import { FIGURES } from '@/components/figures';
 import Credit from '@/components/Credit';
+import Recording from '@/components/Recording';
 
 // Revalidate this page every 60 seconds
 export const revalidate = 60;
@@ -44,6 +45,7 @@ export default async function ProjectPage({ params }: Props) {
   const previous = projects[index - 1];
   const next = projects[index + 1];
   const Figure = FIGURES[project.slug];
+  const recordings = RECORDINGS[project.slug];
 
   return (
     <>
@@ -89,7 +91,10 @@ export default async function ProjectPage({ params }: Props) {
                     sizes={FULL_WIDTH_SIZES}
                     width={img.width}
                     height={img.height}
-                    alt={`${project.title}, image ${i + 1} of ${project.images.length}`}
+                    alt={
+                      img.alt ??
+                      `${project.title}, image ${i + 1} of ${project.images.length}`
+                    }
                     loading={i === 0 ? 'eager' : 'lazy'}
                     fetchPriority={i === 0 ? 'high' : 'auto'}
                   />
@@ -107,6 +112,17 @@ export default async function ProjectPage({ params }: Props) {
             <div className="project_images">
               <Figure />
             </div>
+          )}
+
+          {recordings && (
+            <section className="project_recordings" aria-labelledby="recordings-title">
+              <h2 id="recordings-title" className="project_subtitle">
+                Recordings
+              </h2>
+              {recordings.map((item) => (
+                <Recording key={item.file} item={item} />
+              ))}
+            </section>
           )}
         </article>
 

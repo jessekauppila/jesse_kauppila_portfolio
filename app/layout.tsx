@@ -12,11 +12,11 @@ const plex = IBM_Plex_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Jesse Kauppila | Industrial controls/robotics, web development, AI automation',
+    default: 'Jesse Kauppila | I make one-of-a-kind machines work',
     template: '%s | Jesse Kauppila',
   },
   description:
-    'Projects in industrial controls, robotics, web development and AI automation by Jesse Kauppila.',
+    'I make one-of-a-kind machines work: robots for sculpture and aircraft, controls for AI data centers, and machines that sense, score and learn.',
 };
 
 export const viewport: Viewport = {

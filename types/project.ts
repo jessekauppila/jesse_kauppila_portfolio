@@ -14,7 +14,8 @@ export type ImageItem = {
   thumb?: string; // Small rendition for the home page image strip
   width?: number; // Original pixel size, used to reserve layout space
   height?: number; // Resized renditions, e.g. "…800 800w, …1600 1600w"
-  alt?: string;
+  fileName?: string; // Hygraph file name, the key for order and alt text
+  alt?: string; // What the image shows, where it has been written
   caption?: string;
   credit?: { text: string; href: string }; // Attribution for a licensed photo
 };
